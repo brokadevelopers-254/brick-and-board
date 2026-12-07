@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#55c8ff" />
+    <meta
+      name="description"
+      content="Brick & Board — a low-poly skate plaza progression game."
+    />
+    <title>Brick &amp; Board · Skate Plaza</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛹</text></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene-host" aria-hidden="true"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <header id="hud" class="hud">
+        <section class="brand panel tilt-l" aria-label="Brick and Board Skate Plaza">
+          <div class="brand-mark" aria-hidden="true"><span>B</span><i>&amp;</i><span>B</span></div>
+          <div class="brand-copy">
+            <h1>BRICK <em>&amp;</em> BOARD</h1>
+            <p>SKATE PLAZA · SESSIONS</p>
+          </div>
+        </section>
+
+        <section class="course-panel panel" aria-label="Course progress">
+          <div class="panel-head">
+            <span class="eyebrow">COURSE RUN</span>
+            <span id="course-count" class="course-count">0 / 5</span>
+          </div>
+          <div id="course-track" class="course-track" aria-hidden="true">
+            <span class="course-pip"></span>
+            <span class="course-pip"></span>
+            <span class="course-pip"></span>
+            <span class="course-pip"></span>
+            <span class="course-pip"></span>
+          </div>
+          <div class="course-foot">
+            <span id="course-status">ROLL THROUGH START</span>
+            <span id="course-timer">--:--</span>
+          </div>
+        </section>
+
+        <section class="stats-cluster" aria-label="Player stats">
+          <div class="stat-card level-card">
+            <div class="stat-top">
+              <span class="stat-glyph" aria-hidden="true">★</span>
+              <span class="stat-name">LEVEL</span>
+              <strong id="level-value">1</strong>
+            </div>
+            <div class="xp-track" aria-hidden="true"><span id="xp-fill"></span></div>
+            <span id="xp-label" class="xp-label">0 / 100 XP</span>
+          </div>
+          <div class="stat-card money-card">
+            <span class="stat-glyph coin" aria-hidden="true">●</span>
+            <strong id="money-value">120</strong>
+            <span class="stat-name">COINS</span>
+          </div>
+          <div class="stat-card gems-card">
+            <span class="stat-glyph gem" aria-hidden="true">◆</span>
+            <strong id="gems-value">8</strong>
+            <span class="stat-name">GEMS</span>
+          </div>
+          <div class="stat-card wins-card">
+            <span class="stat-glyph trophy" aria-hidden="true">▲</span>
+            <strong id="wins-value">0</strong>
+            <span class="stat-name">WINS</span>
+          </div>
+        </section>
+
+        <section class="hud-tools" aria-label="Game panels">
+          <div class="sound-panel panel">
+            <button id="btn-mute" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false">
+              <span id="mute-icon" aria-hidden="true">🔊</span>
+            </button>
+            <input id="volume-slider" type="range" min="0" max="100" value="65" aria-label="Sound volume" />
+          </div>
+          <button id="btn-daily" class="tool-button daily" type="button">
+            <span class="tool-icon" aria-hidden="true">★</span>
+            <span>DAILY</span>
+            <i id="daily-dot" class="tool-dot" aria-hidden="true"></i>
+          </button>
+          <button id="btn-pets" class="tool-button pets" type="button">
+            <span class="tool-icon" aria-hidden="true">♥</span>
+            <span>PETS</span>
+          </button>
+        </section>
+      </header>
+
+      <div id="interaction-prompt" class="interaction-prompt" hidden>
+        <kbd>E</kbd>
+        <span id="interaction-text">INTERACT</span>
+      </div>
+
+      <div id="speedometer" class="speedometer panel" aria-label="Speed">
+        <div class="speed-top">
+          <span class="eyebrow">SPEED</span>
+          <strong><span id="speed-value">0</span><small>KM/H</small></strong>
+        </div>
+        <div class="speed-track" aria-hidden="true"><span id="speed-fill"></span></div>
+        <div id="speed-bonus" class="speed-bonus">+0% BOOST</div>
+      </div>
+
+      <div id="controls-hint" class="controls-hint panel" aria-label="Controls">
+        <span><kbd>W</kbd><kbd>S</kbd> SKATE</span>
+        <span><kbd>A</kbd><kbd>D</kbd> TURN</span>
+        <span><kbd>SPACE</kbd> OLLIE</span>
+        <span><kbd>DRAG</kbd> CAMERA</span>
+        <span><kbd>C</kbd> RECENTER</span>
+        <span><kbd>E</kbd> USE</span>
+      </div>
+
+      <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+      <div id="announcement" class="announcement" hidden>
+        <span id="announcement-kicker">NICE</span>
+        <strong id="announcement-title">CHECKPOINT</strong>
+        <span id="announcement-sub">KEEP ROLLING</span>
+      </div>
+
+      <div id="start-screen" class="screen start-screen">
+        <div class="start-card">
+          <div class="start-logo" aria-hidden="true">BB</div>
+          <p class="start-kicker">A LOW-POLY STREET SESSION</p>
+          <h2>BRICK <span>&amp;</span> BOARD</h2>
+          <p class="start-sub">Kick, push, ollie and link the plaza line. Stack wins, unlock faster setups, and collect floating pets.</p>
+          <div class="start-chips">
+            <span><kbd>W</kbd><kbd>S</kbd> push / brake</span>
+            <span><kbd>A</kbd><kbd>D</kbd> carve</span>
+            <span><kbd>SPACE</kbd> ollie</span>
+            <span><kbd>MOUSE</kbd> camera</span>
+          </div>
+          <button id="btn-start" class="big-button" type="button">DROP IN <span aria-hidden="true">→</span></button>
+          <p class="start-note">Sound kicks in after your first click. Volume controls live top-right.</p>
+        </div>
+      </div>
+
+      <div id="modal-root"></div>
+      <div id="flash-layer" aria-hidden="true"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
