@@ -112,6 +112,31 @@
         <span><kbd>E</kbd> USE</span>
       </div>
 
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+        <div class="touch-pad" role="group" aria-label="Skate controls">
+          <button class="touch-key push" type="button" data-key="KeyW" aria-label="Push and accelerate">
+            <span class="touch-key-icon" aria-hidden="true">▲</span><span class="touch-key-label">PUSH</span>
+          </button>
+          <button class="touch-key left" type="button" data-key="KeyA" aria-label="Turn left">
+            <span class="touch-key-icon" aria-hidden="true">◀</span>
+          </button>
+          <button class="touch-key brake" type="button" data-key="KeyS" aria-label="Brake">
+            <span class="touch-key-icon" aria-hidden="true">▼</span><span class="touch-key-label">BRAKE</span>
+          </button>
+          <button class="touch-key right" type="button" data-key="KeyD" aria-label="Turn right">
+            <span class="touch-key-icon" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="touch-actions" role="group" aria-label="Action controls">
+          <button id="touch-interact" class="touch-action interact" type="button">
+            <span>E</span><small>USE</small>
+          </button>
+          <button id="touch-jump" class="touch-action jump" type="button">
+            <span>OLLIE</span><small>JUMP</small>
+          </button>
+        </div>
+      </div>
+
       <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
       <div id="announcement" class="announcement" hidden>
         <span id="announcement-kicker">NICE</span>

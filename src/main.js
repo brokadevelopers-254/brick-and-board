@@ -108,6 +108,27 @@ let drawingPet = false;
 
 const keys = new Set();
 
+// Touch devices get an on-screen pad. Desktop keeps the keyboard hints.
+const isTouchDevice =
+  window.matchMedia?.('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints ?? 0) > 0 ||
+  'ontouchstart' in window;
+
+if (isTouchDevice) {
+  document.body.classList.add('touch-device');
+  const chips = document.querySelector('.start-chips');
+  if (chips) {
+    chips.innerHTML = `
+      <span><kbd>◀</kbd><kbd>▶</kbd> CARVE</span>
+      <span><kbd>▲</kbd> PUSH</span>
+      <span><kbd>▼</kbd> BRAKE</span>
+      <span><kbd>OLLIE</kbd> JUMP</span>
+      <span><kbd>DRAG</kbd> CAMERA</span>`;
+  }
+  const startNote = document.querySelector('.start-note');
+  if (startNote) startNote.textContent = 'Tap Drop In. Sound starts on your first tap. Touch controls appear in the plaza.';
+}
+
 const course = {
   active: false,
   progress: 0,
@@ -184,6 +205,7 @@ function openModalGuard() {
 
 function prepareForModal() {
   keys.clear();
+  clearTouchPressed();
   jumpQueued = false;
   player.speed = 0;
   ui.hideInteraction();
@@ -248,11 +270,65 @@ window.addEventListener('keydown', (event) => {
   if (event.code === 'KeyE') tryInteract();
 });
 
+function clearTouchPressed() {
+  document.querySelectorAll('.touch-key.is-pressed, .touch-action.is-pressed').forEach((node) => {
+    node.classList.remove('is-pressed');
+  });
+}
+
 window.addEventListener('keyup', (event) => {
   keys.delete(event.code);
 });
-window.addEventListener('blur', () => keys.clear());
+window.addEventListener('blur', () => {
+  keys.clear();
+  clearTouchPressed();
+});
 window.addEventListener('pointerdown', () => unlockAudio(), { passive: true });
+
+// On-screen touch pad. Pointer capture keeps a held button pressed even when
+// the thumb drifts slightly, and separate pointers allow push + carve at once.
+document.querySelectorAll('.touch-key[data-key]').forEach((button) => {
+  const code = button.dataset.key;
+  const release = (event) => {
+    if (event) event.preventDefault();
+    keys.delete(code);
+    button.classList.remove('is-pressed');
+  };
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    unlockAudio();
+    keys.add(code);
+    button.classList.add('is-pressed');
+    try {
+      button.setPointerCapture(event.pointerId);
+    } catch {
+      /* pointer capture is best-effort */
+    }
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(type, release);
+  }
+});
+
+function bindTouchAction(selector, handler) {
+  const button = document.querySelector(selector);
+  if (!button) return;
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    unlockAudio();
+    button.classList.add('is-pressed');
+    handler();
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(type, () => button.classList.remove('is-pressed'));
+  }
+}
+bindTouchAction('#touch-jump', () => {
+  jumpQueued = true;
+});
+bindTouchAction('#touch-interact', () => {
+  tryInteract();
+});
 
 // Camera drag.
 const canvas = renderer.domElement;
@@ -313,8 +389,14 @@ function findNearbyInteraction() {
 
 function updateInteractionPrompt() {
   currentInteraction = findNearbyInteraction();
-  if (currentInteraction) ui.showInteraction(currentInteraction.text);
-  else ui.hideInteraction();
+  const touchInteract = document.querySelector('#touch-interact');
+  if (currentInteraction) {
+    ui.showInteraction(currentInteraction.text);
+    touchInteract?.classList.add('is-ready');
+  } else {
+    ui.hideInteraction();
+    touchInteract?.classList.remove('is-ready');
+  }
 }
 
 function tryInteract() {

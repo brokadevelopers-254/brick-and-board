@@ -2813,7 +2813,223 @@ kbd {
 }
 
 /* -------------------------------------------------------------------------
-   25. Reduced motion
+   25. Touch controls (shown only on touch devices)
+   ------------------------------------------------------------------------- */
+.touch-device {
+  --touch-size: clamp(50px, 7.6vw, 64px);
+}
+
+.touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-device .touch-controls {
+  display: flex;
+}
+
+.touch-device .controls-hint {
+  display: none;
+}
+
+.touch-pad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--touch-size));
+  grid-template-rows: repeat(2, var(--touch-size));
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.touch-key,
+.touch-action {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  background: var(--cream);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.07s ease;
+}
+
+.touch-key {
+  width: var(--touch-size);
+  height: var(--touch-size);
+  border-radius: 17px;
+  font-size: 18px;
+}
+
+.touch-key-icon {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.touch-key-label {
+  font-family: var(--font-body);
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.touch-key.push {
+  grid-column: 2;
+  grid-row: 1;
+  background: linear-gradient(180deg, #c7ffdf, var(--mint));
+}
+
+.touch-key.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-key.brake {
+  grid-column: 2;
+  grid-row: 2;
+  background: linear-gradient(180deg, #ffe6ef, var(--pink));
+}
+
+.touch-key.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.touch-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  pointer-events: auto;
+}
+
+.touch-action {
+  width: var(--touch-size);
+  height: var(--touch-size);
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.touch-action span {
+  font-family: var(--font-display);
+  font-size: 12px;
+}
+
+.touch-action small {
+  font-family: var(--font-body);
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.touch-action.jump {
+  width: calc(var(--touch-size) * 1.28);
+  height: calc(var(--touch-size) * 1.28);
+  background: linear-gradient(180deg, #fff0a3, var(--yellow));
+}
+
+.touch-action.interact {
+  background: linear-gradient(180deg, #d8fff0, var(--mint));
+  opacity: 0.72;
+}
+
+.touch-action.interact.is-ready {
+  opacity: 1;
+  animation: pulse-soft 1.25s ease-in-out infinite;
+}
+
+.touch-key.is-pressed,
+.touch-action.is-pressed {
+  transform: translate(3px, 3px) scale(0.97);
+  box-shadow: 1px 1px 0 var(--ink);
+  filter: saturate(1.18) brightness(0.98);
+}
+
+.touch-device .speedometer {
+  bottom: calc(var(--touch-size) * 2 + 42px);
+}
+
+.touch-device .toast-stack {
+  bottom: calc(var(--touch-size) * 2 + 48px);
+  max-width: 58vw;
+}
+
+.touch-device .interaction-prompt kbd {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .touch-device {
+    --touch-size: clamp(46px, 12.5vw, 58px);
+  }
+
+  .touch-device .brand {
+    display: none;
+  }
+
+  .touch-controls {
+    padding: 0 9px;
+    gap: 7px;
+  }
+
+  .touch-pad {
+    gap: 5px;
+  }
+
+  .touch-key {
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .touch-action {
+    border-width: 3px;
+  }
+
+  .touch-device .speedometer {
+    width: 136px;
+    padding: 6px 9px 7px;
+  }
+
+  .touch-device .speed-top strong {
+    font-size: 19px;
+  }
+
+  .touch-device .toast-stack {
+    bottom: calc(var(--touch-size) * 2 + 42px);
+    max-width: 54vw;
+  }
+}
+
+@media (max-height: 500px) {
+  .touch-device {
+    --touch-size: 44px;
+  }
+
+  .touch-key-label,
+  .touch-action small {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   26. Reduced motion
    ------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

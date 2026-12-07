@@ -10,8 +10,8 @@
     />
     <title>Brick &amp; Board · Skate Plaza</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛹</text></svg>" />
-    <script type="module" crossorigin src="/brick-and-board/assets/index-CIsAQkSO.js"></script>
-    <link rel="stylesheet" crossorigin href="/brick-and-board/assets/index-BcPgfLQc.css">
+    <script type="module" crossorigin src="/brick-and-board/assets/index-C6OiuTf3.js"></script>
+    <link rel="stylesheet" crossorigin href="/brick-and-board/assets/index-dbXtT7qu.css">
   </head>
   <body>
     <div id="app">
@@ -112,6 +112,31 @@
         <span><kbd>DRAG</kbd> CAMERA</span>
         <span><kbd>C</kbd> RECENTER</span>
         <span><kbd>E</kbd> USE</span>
+      </div>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+        <div class="touch-pad" role="group" aria-label="Skate controls">
+          <button class="touch-key push" type="button" data-key="KeyW" aria-label="Push and accelerate">
+            <span class="touch-key-icon" aria-hidden="true">▲</span><span class="touch-key-label">PUSH</span>
+          </button>
+          <button class="touch-key left" type="button" data-key="KeyA" aria-label="Turn left">
+            <span class="touch-key-icon" aria-hidden="true">◀</span>
+          </button>
+          <button class="touch-key brake" type="button" data-key="KeyS" aria-label="Brake">
+            <span class="touch-key-icon" aria-hidden="true">▼</span><span class="touch-key-label">BRAKE</span>
+          </button>
+          <button class="touch-key right" type="button" data-key="KeyD" aria-label="Turn right">
+            <span class="touch-key-icon" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <div class="touch-actions" role="group" aria-label="Action controls">
+          <button id="touch-interact" class="touch-action interact" type="button">
+            <span>E</span><small>USE</small>
+          </button>
+          <button id="touch-jump" class="touch-action jump" type="button">
+            <span>OLLIE</span><small>JUMP</small>
+          </button>
+        </div>
       </div>
 
       <div id="toast-stack" class="toast-stack" aria-live="polite"></div>

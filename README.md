@@ -37,6 +37,10 @@ npm run preview
 | `E` | Use a nearby upgrade station or visit the pet area |
 | `Esc` | Close an open popup |
 
+On a phone or tablet, an on-screen pad appears automatically: hold **PUSH** /
+**BRAKE**, tap **◀ / ▶** to carve, **OLLIE** to jump, and **USE** near a station
+or the pet area. Drag anywhere on the scene to orbit the camera.
+
 ## The loop
 
 - Roll through **START** to arm a run and update the course meter at the top.
